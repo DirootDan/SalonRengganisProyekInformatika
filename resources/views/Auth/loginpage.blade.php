@@ -33,8 +33,15 @@
                    placeholder="Masukkan email atau username..." required autocomplete="username" autofocus>
 
             <label for="password" class="field-label">Password</label>
-            <input type="password" id="password" name="password"
-                   placeholder="••••••••" required autocomplete="current-password">
+            <div class="password-field">
+                <input type="password" id="password" name="password"
+                       placeholder="••••••••" required autocomplete="current-password">
+                <button type="button" class="btn-toggle-password" data-target="password"
+                        aria-label="Tampilkan password" aria-pressed="false" hidden>
+                    <span class="ikon-mata-buka"><x-ikon name="mata" /></span>
+                    <span class="ikon-mata-tutup" hidden><x-ikon name="mata-tutup" /></span>
+                </button>
+            </div>
 
             <button type="submit" id="submitBtn">Masuk Sekarang</button>
         </form>

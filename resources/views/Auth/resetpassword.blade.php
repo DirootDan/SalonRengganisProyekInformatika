@@ -34,12 +34,26 @@
                    required readonly autocomplete="email">
 
             <label for="password" class="field-label">Password Baru</label>
-            <input type="password" id="password" name="password"
-                   placeholder="Minimal 6 karakter" required autocomplete="new-password" autofocus>
+            <div class="password-field">
+                <input type="password" id="password" name="password"
+                       placeholder="Minimal 6 karakter" required autocomplete="new-password" autofocus>
+                <button type="button" class="btn-toggle-password" data-target="password"
+                        aria-label="Tampilkan password baru" aria-pressed="false" hidden>
+                    <span class="ikon-mata-buka"><x-ikon name="mata" /></span>
+                    <span class="ikon-mata-tutup" hidden><x-ikon name="mata-tutup" /></span>
+                </button>
+            </div>
 
             <label for="password_confirmation" class="field-label">Ulangi Password Baru</label>
-            <input type="password" id="password_confirmation" name="password_confirmation"
-                   placeholder="••••••••" required autocomplete="new-password">
+            <div class="password-field">
+                <input type="password" id="password_confirmation" name="password_confirmation"
+                       placeholder="••••••••" required autocomplete="new-password">
+                <button type="button" class="btn-toggle-password" data-target="password_confirmation"
+                        aria-label="Tampilkan konfirmasi password baru" aria-pressed="false" hidden>
+                    <span class="ikon-mata-buka"><x-ikon name="mata" /></span>
+                    <span class="ikon-mata-tutup" hidden><x-ikon name="mata-tutup" /></span>
+                </button>
+            </div>
 
             <button type="submit" id="submitBtn">Ganti Password</button>
         </form>
