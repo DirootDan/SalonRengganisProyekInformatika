@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaPublikController;
+use App\Http\Controllers\Karyawan\ProfilController as KaryawanProfilController;
 use App\Http\Controllers\Kasir\AntreanController as KasirAntreanController;
 use App\Http\Controllers\Kasir\LaporanController as KasirLaporanController;
 use App\Http\Controllers\Kasir\LayananController as KasirLayananController;
@@ -176,6 +177,16 @@ Route::middleware(['auth:karyawan', 'peran:Therapist'])
         Route::get('/dashboard', [PetugasController::class, 'jadwalTherapist'])->name('dashboard');
         Route::post('/jadwal/{idReservasi}/layanan/{idLayanan}/selesai', [PetugasController::class, 'tandaiLayananSelesai'])->name('layanan.selesai');
         Route::get('/komisi', [PetugasController::class, 'komisiTherapist'])->name('komisi');
+    });
+
+/* ===== PROFIL AKUN KARYAWAN (semua peran: Manajer, Kasir, Stylist, Therapist) ===== */
+Route::middleware(['auth:karyawan', 'peran:Manajer,Kasir,Stylist,Therapist'])
+    ->prefix('karyawan')->name('karyawan.')->group(function () {
+        Route::get('/profil', [KaryawanProfilController::class, 'show'])->name('profil');
+        Route::put('/profil', [KaryawanProfilController::class, 'updateProfil'])->name('profil.update');
+        Route::put('/profil/password', [KaryawanProfilController::class, 'updatePassword'])->name('profil.password');
+        Route::post('/profil/foto', [KaryawanProfilController::class, 'updateFoto'])->name('profil.foto');
+        Route::delete('/profil/foto', [KaryawanProfilController::class, 'hapusFoto'])->name('profil.foto.hapus');
     });
 
 /* ===== MODUL 1: AREA PELANGGAN ===== */
