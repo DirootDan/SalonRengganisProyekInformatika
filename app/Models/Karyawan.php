@@ -66,6 +66,11 @@ class Karyawan extends Authenticatable
         $this->attributes['role_jabatan'] = $value;
     }
 
+    public function getFotoUrlAttribute(): ?string
+    {
+        return $this->foto_profil ? asset('storage/'.$this->foto_profil) : null;
+    }
+
     protected $hidden = [
         'password',
         'remember_token',

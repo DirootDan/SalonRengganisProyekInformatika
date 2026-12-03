@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     @vite(['resources/css/app.css'])
     @stack('styles')
 </head>
+
 <body>
     <div class="kasir-shell">
         <aside class="sidebar" id="sidebar" aria-label="Menu utama kasir" data-url-badge="{{ route('kasir.badge-ringkasan') }}">
@@ -35,8 +37,8 @@
                         <span class="nav-item-teks">
                             Permintaan Booking
                             <sup id="badgeNotifMenunggu"
-                                 class="nav-kuadrat-notif {{ $notifMenunggu > 0 ? 'ada-acc' : 'kosong' }}"
-                                 title="{{ $notifMenunggu }} permintaan booking menunggu ACC">
+                                class="nav-kuadrat-notif {{ $notifMenunggu > 0 ? 'ada-acc' : 'kosong' }}"
+                                title="{{ $notifMenunggu }} permintaan booking menunggu ACC">
                                 {{ $notifMenunggu > 99 ? '99+' : $notifMenunggu }}
                             </sup>
                         </span>
@@ -46,8 +48,8 @@
                         <span class="nav-item-teks">
                             Antrean Hari Ini
                             <sup id="badgeNotifAntrean"
-                                 class="nav-kuadrat-notif {{ $notifAntrean > 0 ? 'ada-antrean' : 'kosong' }}"
-                                 title="{{ $notifAntrean }} antrean siap diproses di kasir">
+                                class="nav-kuadrat-notif {{ $notifAntrean > 0 ? 'ada-antrean' : 'kosong' }}"
+                                title="{{ $notifAntrean }} antrean siap diproses di kasir">
                                 {{ $notifAntrean > 99 ? '99+' : $notifAntrean }}
                             </sup>
                         </span>
@@ -85,6 +87,13 @@
                         <span>Format Struk Nota</span>
                     </a>
                 </div>
+                <div class="nav-grup">
+                    <span class="nav-label">AKUN SAYA</span>
+                    <a href="{{ route('karyawan.profil') }}" class="nav-item {{ request()->routeIs('karyawan.profil*') ? 'aktif' : '' }}">
+                        <span class="nav-ikon" aria-hidden="true"><x-ikon name="pengguna" /></span>
+                        <span>Profil Saya</span>
+                    </a>
+                </div>
             </nav>
 
             <div class="sidebar-kaki">
@@ -108,13 +117,20 @@
                 </div>
 
                 <div class="topbar-kanan">
-                    <div class="profil-staf">
-                        <span class="staf-avatar">{{ strtoupper(substr(auth('karyawan')->user()->nama_staff, 0, 1)) }}</span>
+                                        @php($stafLogin = auth('karyawan')->user())
+                    <a href="{{ route('karyawan.profil') }}" class="profil-staf" title="Buka profil saya">
+                        <span class="staf-avatar">
+                            @if ($stafLogin->foto_url)
+                                <img src="{{ $stafLogin->foto_url }}" alt="" class="staf-avatar-img">
+                            @else
+                                {{ strtoupper(substr($stafLogin->nama_staff, 0, 1)) }}
+                            @endif
+                        </span>
                         <div class="staf-info">
-                            <span class="staf-nama">{{ auth('karyawan')->user()->nama_staff }}</span>
-                            <span class="staf-jabatan">Petugas {{ auth('karyawan')->user()->role_jabatan }}</span>
+                            <span class="staf-nama">{{ $stafLogin->nama_staff }}</span>
+                            <span class="staf-jabatan">Petugas {{ $stafLogin->role_jabatan }}</span>
                         </div>
-                    </div>
+                    </a>
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -125,14 +141,14 @@
 
             <main class="konten">
                 @if (session('status'))
-                    <div class="alert-sukses"><x-ikon name="cek" /> {{ session('status') }}</div>
+                <div class="alert-sukses"><x-ikon name="cek" /> {{ session('status') }}</div>
                 @endif
                 @if ($errors->any())
-                    <div class="alert-galat">
-                        @foreach ($errors->all() as $err)
-                            <div><x-ikon name="peringatan" /> {{ $err }}</div>
-                        @endforeach
-                    </div>
+                <div class="alert-galat">
+                    @foreach ($errors->all() as $err)
+                    <div><x-ikon name="peringatan" /> {{ $err }}</div>
+                    @endforeach
+                </div>
                 @endif
 
                 @yield('isi')
@@ -150,6 +166,7 @@
 
     @vite(['resources/js/Karyawan/Kasir/layout.js'])
     @stack('scripts')
-<x-anti-klik-ganda />
+    <x-anti-klik-ganda />
 </body>
+
 </html>
