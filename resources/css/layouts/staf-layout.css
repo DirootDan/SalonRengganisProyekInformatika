@@ -462,7 +462,7 @@
     color: var(--warna-brand-hover);
 }
 
-.kasir-shell ~ .toast-notif {
+.kasir-shell~.toast-notif {
     background: var(--warna-brand-tua);
     border-left-color: var(--warna-brand-aksen);
 }
@@ -578,6 +578,7 @@ body.petugas-app {
 
 /* ===== Responsif Layout Staf ===== */
 @media (max-width: 960px) {
+
     .admin-shell,
     .kasir-shell {
         width: 100%;
@@ -710,6 +711,7 @@ body.petugas-app {
 }
 
 @media (max-width: 640px) {
+
     .admin-shell .topbar,
     .kasir-shell .topbar {
         padding: 12px 14px;
@@ -784,4 +786,65 @@ body.petugas-app {
     .profil-staf {
         padding: 3px;
     }
+}
+
+/* ===== Akses Profil Akun (avatar + foto) di Topbar Staf ===== */
+a.profil-staf {
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease;
+}
+
+a.profil-staf:hover {
+    border-color: var(--warna-brand);
+}
+
+.staf-avatar {
+    overflow: hidden;
+}
+
+.staf-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.akun-petugas-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    border-radius: var(--radius-penuh);
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.akun-petugas-link:hover {
+    background: var(--warna-brand-lembut);
+    border-color: var(--warna-brand-batas);
+}
+
+.avatar-mini-petugas {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--warna-brand-hover), var(--warna-brand));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.avatar-mini-petugas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }

@@ -1,0 +1,408 @@
+/* ===== Halaman Profil Akun Karyawan (Manajer, Kasir, Stylist, Therapist) =====
+   Semua aturan dibatasi di bawah .profil-wrapper agar tidak bentrok dengan CSS staf lain. */
+
+.profil-wrapper {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.profil-wrapper [hidden] {
+    display: none !important;
+}
+
+.profil-wrapper button:focus-visible,
+.profil-wrapper .input-profil:focus-visible {
+    outline: 2px solid var(--warna-brand, #db2777);
+    outline-offset: 2px;
+}
+
+/* ===== Kartu Samping ===== */
+.profil-wrapper .profil-kartu-info {
+    background: #ffffff;
+    border: 1px solid var(--warna-brand-kartu, #fce7f3);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--bayangan-kartu, 0 10px 30px rgba(0, 0, 0, 0.04));
+    min-width: 0;
+}
+
+.profil-wrapper .profil-avatar-besar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--warna-brand-hover, #be185d), var(--warna-brand, #db2777));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(219, 39, 119, 0.25);
+    overflow: hidden;
+}
+
+.profil-wrapper .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profil-wrapper .foto-aksi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.profil-wrapper .foto-aksi form {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.profil-wrapper .btn-foto {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--warna-brand-batas, #fbcfe8);
+    background: var(--warna-brand-lembut, #fdf2f8);
+    color: var(--warna-brand, #db2777);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profil-wrapper .btn-foto:hover {
+    background: var(--warna-brand-kartu, #fce7f3);
+}
+
+.profil-wrapper .btn-foto-simpan {
+    background: var(--warna-brand, #db2777);
+    border-color: var(--warna-brand, #db2777);
+    color: #ffffff;
+}
+
+.profil-wrapper .btn-foto-simpan:hover {
+    background: var(--warna-brand-hover, #be185d);
+}
+
+.profil-wrapper .btn-foto-hapus {
+    background: none;
+    border: none;
+    color: #b91c1c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 4px;
+}
+
+.profil-wrapper .foto-error-info {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.profil-wrapper .foto-hint {
+    margin: 0;
+    font-size: 11px;
+    color: var(--warna-teks-redup, #4b5563);
+}
+
+.profil-wrapper .profil-nama {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--warna-teks-utama, #111827);
+    word-break: break-word;
+}
+
+.profil-wrapper .profil-badge {
+    display: inline-block;
+    background: var(--warna-brand-lembut, #fdf2f8);
+    color: var(--warna-brand, #be185d);
+    border: 1px solid var(--warna-brand-batas, #fbcfe8);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.profil-wrapper .profil-detail-list {
+    text-align: left;
+    border-top: 2px dashed #f3f4f6;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.profil-wrapper .profil-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profil-wrapper .detail-label {
+    font-size: 12px;
+    color: var(--warna-teks-redup, #4b5563);
+    font-weight: 500;
+}
+
+.profil-wrapper .detail-val {
+    font-size: 14px;
+    color: #374151;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+/* ===== Konten Form & Tab ===== */
+.profil-wrapper .profil-konten {
+    background: #ffffff;
+    border: 1px solid var(--warna-brand-kartu, #fce7f3);
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: var(--bayangan-kartu, 0 10px 30px rgba(0, 0, 0, 0.04));
+    min-width: 0;
+}
+
+.profil-wrapper .profil-tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 2px solid #f3f4f6;
+    padding-bottom: 16px;
+    margin-bottom: 26px;
+}
+
+.profil-wrapper .tab-btn {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: none;
+    background: #f9fafb;
+    color: #6b7280;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profil-wrapper .tab-btn:hover {
+    background: var(--warna-brand-kartu, #fce7f3);
+    color: var(--warna-brand, #db2777);
+}
+
+.profil-wrapper .tab-btn.aktif {
+    background: var(--warna-brand, #db2777);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.25);
+}
+
+.profil-wrapper .tab-panel {
+    display: none;
+    animation: profilFadeTab 0.3s ease;
+}
+
+.profil-wrapper .tab-panel.aktif {
+    display: block;
+}
+
+@keyframes profilFadeTab {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profil-wrapper .panel-header {
+    margin-bottom: 22px;
+}
+
+.profil-wrapper .panel-header h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--warna-teks-utama, #111827);
+}
+
+.profil-wrapper .panel-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--warna-teks-redup, #4b5563);
+}
+
+.profil-wrapper .form-group {
+    margin-bottom: 20px;
+}
+
+.profil-wrapper .label {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.profil-wrapper .input-profil {
+    width: 100%;
+    padding: 13px 18px;
+    border: 2px solid #f3f4f6;
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #f9fafb;
+    color: var(--warna-teks-utama, #111827);
+    transition: all 0.2s ease;
+}
+
+.profil-wrapper .input-profil:focus {
+    border-color: var(--warna-brand, #be185d);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(190, 24, 93, 0.12);
+}
+
+.profil-wrapper .input-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profil-wrapper .input-password-wrap .input-profil {
+    padding-right: 50px;
+}
+
+.profil-wrapper .toggle-pw {
+    position: absolute;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+    padding: 4px;
+}
+
+.profil-wrapper .toggle-pw:hover {
+    opacity: 1;
+}
+
+.profil-wrapper .pw-match-info {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.profil-wrapper .pw-match-info.cocok {
+    color: #15803d;
+}
+
+.profil-wrapper .pw-match-info.tidak-cocok {
+    color: #b91c1c;
+}
+
+.profil-wrapper .catatan-profil {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px dashed #e5e7eb;
+    color: var(--warna-teks-redup, #4b5563);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.profil-wrapper .form-actions {
+    margin-top: 26px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.profil-wrapper .btn-profil {
+    background: linear-gradient(135deg, var(--warna-brand-hover, #be185d), var(--warna-brand, #db2777));
+    color: #ffffff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.profil-wrapper .btn-profil:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.35);
+}
+
+.profil-wrapper .btn-profil:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 820px) {
+    .profil-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .profil-wrapper {
+        gap: 16px;
+    }
+
+    .profil-wrapper .profil-kartu-info {
+        padding: 24px 18px;
+        border-radius: 16px;
+    }
+
+    .profil-wrapper .profil-konten {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .profil-wrapper .profil-tabs {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .profil-wrapper .tab-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .profil-wrapper .form-actions {
+        justify-content: stretch;
+    }
+
+    .profil-wrapper .btn-profil {
+        width: 100%;
+    }
+}
