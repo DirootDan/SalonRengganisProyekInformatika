@@ -26,7 +26,7 @@ class PetugasController extends Controller
         Reservasi::STATUS_SELESAI,
     ];
 
-    private const TAMPILAN_PERAN = [
+    public const TAMPILAN_PERAN = [
         Karyawan::JABATAN_STYLIST => [
             'prefix_rute' => 'stylist',
             'ikon' => '✂️',

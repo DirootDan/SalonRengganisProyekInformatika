@@ -35,6 +35,7 @@ export default defineConfig({
                 'resources/css/pages/staf/laporan.css',
                 'resources/css/pages/staf/kasir-pos.css',
                 'resources/css/pages/staf/manajer-admin.css',
+                'resources/css/pages/staf/profil.css',
 
                 // Manajer JS
                 'resources/js/Manajer/layout.js',
@@ -59,7 +60,8 @@ export default defineConfig({
                 'resources/js/Karyawan/Kasir/laporan.js',
                 'resources/js/Karyawan/Kasir/struk.js',
                 'resources/js/Karyawan/Kasir/struk-cetak.js',
-
+                'resources/js/Karyawan/profil.js',
+                
                 // Komponen Bersama JS
                 'resources/js/components/anti-klik-ganda.js',
                 'resources/js/components/confirm-modal.js'
