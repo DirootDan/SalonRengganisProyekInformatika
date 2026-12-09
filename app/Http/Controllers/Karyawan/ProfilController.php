@@ -93,12 +93,13 @@ class ProfilController extends Controller
 
         $request->validate([
             'password_lama' => ['required', 'string'],
-            'password'      => ['required', 'string', 'min:6', 'confirmed'],
+            'password'      => ['required', 'string', 'min:6', 'confirmed', 'different:password_lama'],
         ], [
             'password_lama.required' => 'Kata sandi saat ini wajib diisi.',
             'password.required'      => 'Kata sandi baru wajib diisi.',
             'password.min'           => 'Kata sandi baru minimal 6 karakter.',
             'password.confirmed'     => 'Konfirmasi kata sandi baru tidak cocok.',
+            'password.different'     => 'Kata sandi baru tidak boleh sama dengan kata sandi saat ini.',
         ]);
 
         if (! Hash::check($request->input('password_lama'), $karyawan->password)) {
