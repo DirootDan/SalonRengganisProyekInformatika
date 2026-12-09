@@ -156,7 +156,7 @@ class PembayaranKasirService
             $jamRef = substr((string) ($reservasi->jam_selesai ?: $reservasi->jam_booking ?: Reservasi::JAM_BUKA_SALON), 0, 5);
             $layananBaru = Layanan::whereIn('id_layanan', $idDitambah)->orderBy('id_layanan')->get();
             $timelineBaru = $layananBaru->isNotEmpty()
-                ? $this->jadwalService->susunTimelineLayanan($layananBaru, $jamRef, false)
+                ? $this->jadwalService->susunTimelineLayanan($layananBaru, $jamRef, true)
                 : ['items' => []];
 
             foreach ($layananBaru as $baru) {
@@ -180,9 +180,20 @@ class PembayaranKasirService
 
         if (! empty($idDihapus) || ! empty($idDitambah)) {
             $jamSelesaiAkhir = $reservasi->layanan->max(fn (Layanan $l) => (string) $l->pivot->jam_selesai);
+            $jamSelesaiTerpilih = $jamSelesaiAkhir ?: $reservasi->jam_selesai;
+
+            if (! empty($idDitambah) && $jamSelesaiTerpilih) {
+                $jamCek = substr((string) $jamSelesaiTerpilih, 0, 5);
+                if ($jamCek > Reservasi::JAM_TUTUP_SALON) {
+                    throw new DomainException(
+                        "Perubahan layanan pada Reservasi #{$reservasi->id_reservasi} menghasilkan jam selesai pukul {$jamCek} WIB yang melewati batas tutup salon (pukul ".Reservasi::JAM_TUTUP_SALON.' WIB).'
+                    );
+                }
+            }
+
             $reservasi->update([
                 'total_durasi_menit' => (int) $reservasi->layanan->sum(fn (Layanan $l) => (int) $l->pivot->durasi_saat_ini),
-                'jam_selesai' => $jamSelesaiAkhir ?: $reservasi->jam_selesai,
+                'jam_selesai' => $jamSelesaiTerpilih,
             ]);
         }
 
@@ -207,7 +218,7 @@ class PembayaranKasirService
         $katalogMap = $katalogLayanan->keyBy('id_layanan');
 
         $timeline = $katalogLayanan->isNotEmpty()
-            ? $this->jadwalService->susunTimelineLayanan($katalogLayanan, $jamSekarang, false)
+            ? $this->jadwalService->susunTimelineLayanan($katalogLayanan, $jamSekarang, true)
             : ['jam_mulai' => $jamSekarang, 'jam_selesai' => $jamSekarang, 'total_durasi_menit' => 0, 'items' => []];
 
         $reservasi = Reservasi::create([

@@ -7,13 +7,15 @@ use App\Models\LogPerubahanOtorisasi;
 use App\Models\PermintaanOtorisasi;
 use App\Models\Produk;
 use App\Models\Reservasi;
+use Carbon\Carbon;
 use DomainException;
 use Illuminate\Support\Collection;
 
 class KalkulatorKeranjangPosService
 {
     public function __construct(
-        private readonly KalkulatorHargaService $kalkulatorHarga
+        private readonly KalkulatorHargaService $kalkulatorHarga,
+        private readonly JadwalPetugasService $jadwalService
     ) {}
 
     /**
@@ -36,6 +38,9 @@ class KalkulatorKeranjangPosService
 
         if (empty($layananUsulan) && empty($produkUsulan)) {
             throw new DomainException('Keranjang transaksi tidak boleh kosong.');
+        }
+        if ($reservasi) {
+            $this->validasiPenambahanLayananDalamJamOperasional($reservasi, $layananAwal, $layananUsulan);
         }
 
         $kodePromo = $this->tentukanKodePromo($reservasi, $data);
@@ -264,5 +269,42 @@ class KalkulatorKeranjangPosService
         }
 
         return $adaOverrideHarga ? LogPerubahanOtorisasi::JENIS_OVERRIDE_HARGA_POS : null;
+    }
+    /**
+     * Memastikan penambahan layanan pada reservasi tidak melewati batas jam tutup salon.
+     *
+     * @param  array<int, array<string, mixed>>  $layananAwal
+     * @param  array<int, array<string, mixed>>  $layananUsulan
+     */
+    private function validasiPenambahanLayananDalamJamOperasional(Reservasi $reservasi, array $layananAwal, array $layananUsulan): void
+    {
+        $idAwal = array_map(fn (array $item) => (int) $item['id_layanan'], $layananAwal);
+        $idDitambah = array_values(array_unique(array_filter(
+            array_map(fn (array $item) => (int) $item['id_layanan'], $layananUsulan),
+            fn (int $id) => ! in_array($id, $idAwal, true)
+        )));
+
+        if (empty($idDitambah)) {
+            return;
+        }
+
+        $jamRef = substr((string) ($reservasi->jam_selesai ?: $reservasi->jam_booking ?: Reservasi::JAM_BUKA_SALON), 0, 5);
+        $layananBaru = Layanan::whereIn('id_layanan', $idDitambah)->orderBy('id_layanan')->get();
+
+        if ($layananBaru->isEmpty()) {
+            return;
+        }
+
+        $timeline = $this->jadwalService->susunTimelineLayanan($layananBaru, $jamRef, true);
+        $jamSelesaiBaru = (string) $timeline['jam_selesai'];
+        $mulaiRef = Carbon::createFromFormat('H:i', $jamRef);
+        $selesaiBaru = Carbon::createFromFormat('H:i', $jamSelesaiBaru);
+        $batasTutup = Carbon::createFromFormat('H:i', Reservasi::JAM_TUTUP_SALON);
+
+        if (! $selesaiBaru->isSameDay($mulaiRef) || $selesaiBaru->gt($batasTutup)) {
+            throw new DomainException(
+                "Penambahan layanan pada Reservasi #{$reservasi->id_reservasi} akan selesai pukul {$jamSelesaiBaru} WIB dan melewati jam operasional tutup salon (pukul ".Reservasi::JAM_TUTUP_SALON.' WIB).'
+            );
+        }
     }
 }
