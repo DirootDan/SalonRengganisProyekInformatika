@@ -145,7 +145,7 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'nama_cust' => ['required', 'string', 'max:100'],
-            'no_telp' => ['required', 'regex:/^[0-9+\-\s]{8,20}$/'],
+            'no_telp' => ['required', 'regex:/^\+?[0-9]{8,20}$/'],
             'email' => ['required', 'email', 'max:100', 'unique:pelanggan,email'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ], $this->pesan(), $this->atribut());
